@@ -1,3 +1,8 @@
+# Cookie Game Engine
+
+A lightweight game engine that runs with the game and manages it. There is no separation and you build your project on top of it for seamless control. 
+
+
 ## How To clone Project
 
 ### The Git Way
