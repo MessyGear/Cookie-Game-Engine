@@ -7,13 +7,13 @@
         "program": "${workspaceFolder}/build/Aaron.exe",
         "args": [],
         "stopAtEntry": false,
-        "preLaunchTask": "Cmake build",
+        "preLaunchTask": "Cmake Build",
         "cwd": "${workspaceFolder}/build",
         "environment": [],
         "externalConsole": true,
         "MIMode": "gdb",
         //! Set your path to gdb
-        "miDebuggerPath": "D:/Apps/msys64/ucrt64/bin/gdb.exe",
+        "miDebuggerPath": "gdb.exe",
         "setupCommands": [
             {
                 "description": "Enable pretty-printing for gdb",

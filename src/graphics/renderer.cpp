@@ -169,7 +169,8 @@ void Renderer::applyShader(Vector2 playerVelArg) {
                     upSampleBuffer(i, i - 1);
             }
             EndBlendMode();
-
+            
+            // clearBuffer(TARGET_BUFFER);
             // Render with exposure
             applyShaderToBufferWithDifferentSizes(1, TARGET_BUFFER);
             break;
@@ -556,6 +557,15 @@ void Renderer::copyBufferWithDifferentSizes(int inputBuffer, int outputBuffer) {
     EndTextureMode();
 }
 
+void Renderer::clearBuffer(int inputBuffer) {
+
+    BeginTextureMode(renderBuffers[inputBuffer]);
+    {
+        ClearBackground(BLANK);
+    }
+    EndTextureMode();
+}
+
 void Renderer::downSampleBuffer(int inputBuffer, int outputBuffer) {
 
     Vector2 bufferSize = {
@@ -567,7 +577,7 @@ void Renderer::downSampleBuffer(int inputBuffer, int outputBuffer) {
 
     BeginTextureMode(renderBuffers[outputBuffer]);
     {
-        ClearBackground(BLANK);
+        ClearBackground(BLACK);
         BeginShaderMode(Shaders::shader[ShaderIndex::DOWN_SAMPLING]);
         {
             drawBufferWithDifferentSizes(inputBuffer, outputBuffer);

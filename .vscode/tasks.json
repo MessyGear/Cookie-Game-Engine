@@ -2,7 +2,7 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "Cmake build",
+            "label": "Cmake Build",
             "type": "shell",
                 /* 
                     This works for ninja and make and uses all cores, you can remove --parallel to not use
@@ -16,16 +16,100 @@
             "problemMatcher": []
         },
         {
-            // for hot-code reloading
-
-            "label": "Cmake external build",
+            "label": "Cmake Configure (Ninja)",
             "type": "shell",
-            "command": "clear; cmake --build build --parallel --target example",
+                /* 
+                    This works for ninja and make and uses all cores, you can remove --parallel to not use
+                    the whole CPU. (if --parallel is enabled you will see the CPU using 100% or over)
+                */
+            "command": "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release",
             "group": {
                 "kind": "build",
                 "isDefault": true
             },
             "problemMatcher": []            
-        }
+        },
+        {
+            "label": "Cmake Configure (Make)",
+            "type": "shell",
+                /* 
+                    This works for ninja and make and uses all cores, you can remove --parallel to not use
+                    the whole CPU. (if --parallel is enabled you will see the CPU using 100% or over)
+                */
+            "command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []            
+        },
+        {
+            "label": "Cmake Full EXE (Make)",
+            "type": "shell",
+                /* 
+                    This works for ninja and make and uses all cores, you can remove --parallel to not use
+                    the whole CPU. (if --parallel is enabled you will see the CPU using 100% or over)
+                */
+            "command": "clear; cmake -S . -B build -DCMAKE_BUILD_TYPE=Release; cmake --build build --parallel",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []            
+        },
+        {
+            "label": "Cmake Full EXE (Ninja - Recommended)",
+            "type": "shell",
+                /* 
+                    This works for ninja and make and uses all cores, you can remove --parallel to not use
+                    the whole CPU. (if --parallel is enabled you will see the CPU using 100% or over)
+                */
+            "command": "clear; cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release; cmake --build build --parallel",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []            
+        },
+        {
+            "label": "Cmake Build Web",
+            "type": "shell",
+            "command": "clear; cmake --build web --parallel",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Cmake Configure Web (Ninja Recommended)",
+            "type": "shell",
+            "command": "emcmake cmake -S . -B web -G Ninja -DPLATFORM=Web -DCMAKE_BUILD_TYPE=Release",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Cmake Full Web HTML (Ninja)",
+            "type": "shell",
+            "command": "clear; emcmake cmake -S . -B web -G Ninja -DPLATFORM=Web -DCMAKE_BUILD_TYPE=Release; cmake --build web --parallel",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Cmake Configure Web (Make)",
+            "type": "shell",
+            "command": "emcmake cmake -S . -B web -DPLATFORM=Web -DCMAKE_BUILD_TYPE=Release",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
     ]
 }

@@ -87,6 +87,8 @@ class Renderer {
         void copyBuffer(int inputBuffer, int outputBuffer);
         void copyBufferWithDifferentSizes(int inputBuffer, int outputBuffer);
 
+        void clearBuffer(int inputBuffer);
+
         void downSampleBuffer(int inputBuffer, int outputBuffer);
         void upSampleBuffer(int inputBuffer, int outputBuffer);
 

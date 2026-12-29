@@ -91,13 +91,13 @@ void Game::applyGraphics() {
 #endif
 
     // This func is not drawing, it works but now shows a Black screen
-    parallexBackground.draw();
+
 
     renderer.beginTargetRender();
     {
         ClearBackground(BLACK);
         
-    //     // DrawTextureV(classicImage, {600, 500}, WHITE);
+    //  DrawTextureV(classicImage, {600, 500}, WHITE);
         particleManager.draw();
     }
     renderer.endTargetRender();
@@ -105,19 +105,16 @@ void Game::applyGraphics() {
     renderer.setCurrentShader((ShaderIndex) Global::shaderIndex);
     renderer.applyShader({player.getObject().x, GetScreenHeight() - player.getObject().y});
 
-    renderer.beginTargetRender();
+    parallexBackground.draw();
+    drawGame();
+    // particleManager.draw();
+
+    BeginBlendMode(BLEND_ADDITIVE);
     {
 
         renderer.drawResult();
     }
-    renderer.endTargetRender();
-
-    renderer.setCurrentShader(ShaderIndex::REMOVE_BLACK);
-    renderer.applyShader({});
-
-    renderer.drawResult();
-
-    drawGame();
+    EndBlendMode();
 
 
 #ifdef DEBUG_ENABLED
