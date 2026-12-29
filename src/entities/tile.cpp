@@ -10,8 +10,8 @@ Tile::Tile(Vector2 position, TileType type):
 
     this->type = type;
 
-    srcRect.x = Textures::texture[ImageIndex::TILE].GetFrameSize().x * Global::tileSrcPositions[type].srcPos.x;
-    srcRect.y = Textures::texture[ImageIndex::TILE].GetFrameSize().y * Global::tileSrcPositions[type].srcPos.y;
+    srcRect.x = Textures::texture[ImageIndex::TILE].GetFrameSize().x * Global::tileMap[type].srcPos.x;
+    srcRect.y = Textures::texture[ImageIndex::TILE].GetFrameSize().y * Global::tileMap[type].srcPos.y;
 }
 
 void Tile::update() {

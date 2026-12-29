@@ -15,11 +15,11 @@ BEGIN
         BLOCK "040904E4"
         BEGIN
             VALUE "CompanyName",      "MessyGear Studios"
-            VALUE "FileDescription",  "Aaron x64bit Windows"
+            VALUE "FileDescription",  "Game"
             VALUE "FileVersion",      "1.0.0"
             VALUE "InternalName",     "Aaron"
             VALUE "OriginalFilename", "Aaron.exe"
-            VALUE "ProductName",      "Aaron"
+            VALUE "ProductName",      "Aaron x64bit Windows"
             VALUE "ProductVersion",   "1.0.0"
             VALUE "LegalCopyright",   "CC0 (Free To Copy)"
         END

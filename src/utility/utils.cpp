@@ -64,9 +64,9 @@ Color Utils::getRandomColor() {
 Color Utils::subtractColorsExcludeAlpha(Color color1, Color color2) {
 
     return {
-        (unsigned char) color1.r - color2.r,
-        (unsigned char) color1.g - color2.g,
-        (unsigned char) color1.b - color2.b,
+        (unsigned char) (color1.r - color2.r),
+        (unsigned char) (color1.g - color2.g),
+        (unsigned char) (color1.b - color2.b),
         color1.a
     };
 }

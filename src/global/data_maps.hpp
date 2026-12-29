@@ -4,7 +4,5 @@
 
 namespace Global {
 
-    extern std::unordered_map<TileType, Utils::TileData> tileSrcPositions;
-
-    void setData();
+    extern std::unordered_map<TileType, Utils::TileData> tileMap;
 }

@@ -1,6 +1,6 @@
 #include "graphic_elements.hpp"
 
-GraphicElements::GraphicElements() {\
+GraphicElements::GraphicElements() {
     
 }
 

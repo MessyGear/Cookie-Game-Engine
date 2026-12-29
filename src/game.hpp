@@ -54,6 +54,8 @@ class Game {
         void updateGame();
         void drawGame();
 
+        void drawUI();
+
         void applyGraphics();
 
         NKHandler nkHandler;

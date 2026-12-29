@@ -1,0 +1,21 @@
+{
+    // Written by-hand 
+
+    "maxFrames" : {
+
+        "x": 12,
+        "y": 12
+    },
+
+    "numOfTiles" : 2,
+    /*
+        Follow this rule (all ints):
+        [x, y, width, height, imageType]
+    */
+
+    "mapTiles" : {
+
+        "0": [1, 2, 3, 4, 2],
+        "1": [1, 2, 3, 4, 2]
+    } 
+}

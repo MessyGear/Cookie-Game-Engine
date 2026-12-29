@@ -33,8 +33,9 @@ class Data {
             std::vector<Utils::LightSource> &lightSources
         );
 
-        void writeData(DataMapIndex mapIndex);
+        void readROMData();
 
+        void writeData(DataMapIndex mapIndex);
         
         void readData(DataMapIndex mapIndex);
         
@@ -49,8 +50,6 @@ class Data {
 
         // Remove the J in Json, it is spoolilious.
 
-        Json data;
-
         std::vector<Tile> &tiles;
         Rectangle &playerObject;
         Vector2 &worldPos;
@@ -58,5 +57,5 @@ class Data {
         std::vector<Rectangle> &shadowBoxes;
         std::vector<Utils::LightSource> &lightSources;
 
-        std::map<DataMapIndex, std::string> dataMap;
+        std::unordered_map<DataMapIndex, std::string> dataMap;
 };

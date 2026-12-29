@@ -3,8 +3,6 @@
 Game::Game() {
 
     SetExitKey(KEY_NULL);
-
-    Global::setData();
     data.readData(DataMapIndex::DEV_MAP);
 }
  
@@ -73,6 +71,11 @@ void Game::drawGame() {
     world.draw();
     player.draw();
 
+
+}
+
+void Game::drawUI() {
+
     UI::drawBases({Global::THE_DEBUG_RECT.x, Global::THE_DEBUG_RECT.y}, {6, 3});
     button.draw();
 }
@@ -88,10 +91,13 @@ void Game::applyGraphics() {
         Terminal::clear();
         Shaders::compileShaders();
     }
+
+    if(IsKeyDown(KEY_H)) {
+
+        Global::hackerMode = !Global::hackerMode;
+    }
+
 #endif
-
-    // This func is not drawing, it works but now shows a Black screen
-
 
     renderer.beginTargetRender();
     {
@@ -111,11 +117,11 @@ void Game::applyGraphics() {
 
     BeginBlendMode(BLEND_ADDITIVE);
     {
-
         renderer.drawResult();
     }
     EndBlendMode();
 
+    drawUI();
 
 #ifdef DEBUG_ENABLED
 

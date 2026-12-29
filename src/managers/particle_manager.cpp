@@ -10,16 +10,30 @@ ParticleManager::~ParticleManager() {
 
 void ParticleManager::update() {
 
-    for(auto it = particles.begin(); it != particles.end(); it++) {
+    Particle newParticle(
+        {
+            (float) GetRandomValue(0, GetScreenWidth()),
+            (float) GetRandomValue(0, GetScreenHeight())
+        }, 
+        5.0f, 
+        {
+            (float) GetRandomValue(-200, 200) + GetMouseDelta().x * 3.0f,
+            (float) GetRandomValue(-200, 200) + GetMouseDelta().y * 3.0f
+        }
+    );
 
-        if(it->isAlive) {
+    emit(newParticle);
 
-            it->lifeTimeRemaining -= GetFrameTime();
+    for(auto &particle : particles) {
 
-            if(it->lifeTimeRemaining < 0.0f)
-                it->isAlive = false;
+        if(particle.isAlive) {
 
-            it->update();
+            particle.lifeTimeRemaining -= GetFrameTime();
+
+            if(particle.lifeTimeRemaining < 0.0f)
+                particle.isAlive = false;
+
+            particle.update();
         }
     }
 }
@@ -42,7 +56,6 @@ void ParticleManager::emit(const Particle newParticle) {
             particle = newParticle;
 
             return;
-        }
-            
+        }     
     }
 }

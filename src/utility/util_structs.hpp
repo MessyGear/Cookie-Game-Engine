@@ -27,7 +27,7 @@ namespace Utils {
 
     struct TileData {
 
-        Utils::iVector2 srcPos;
+        Rectangle srcPos;
         ImageIndex imageIndex = ImageIndex::TILE;
     };
 

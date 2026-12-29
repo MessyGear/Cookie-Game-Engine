@@ -17,11 +17,39 @@ Data::Data(
     dataMap[DataMapIndex::MAP_1] = "map1";
     dataMap[DataMapIndex::MAP_2] = "map1";
 
+    readROMData();
+}
+
+void Data::readROMData() {
+
+    std::ifstream file("../data/ee.json");
+
+    std::ifstream file2(DATA_PATH);
+
+    Json data2 = Json::parse(file2);
+    Json data = Json::parse(file);
+
+    for(int i = 0; i < data["numOfTiles"]; i++) {
+
+        Global::tileMap[(TileType) i] = {
+
+            {
+                data["mapTile"][Utils::toString(i)][0],
+                data["mapTile"][Utils::toString(i)][1],
+                data["mapTile"][Utils::toString(i)][2],
+                data["mapTile"][Utils::toString(i)][3],
+            },
+            data["mapTile"][Utils::toString(i)][DATA_IMAGE_TYPE_INDEX]
+        };
+    }
+
 }
 
 void Data::writeData(DataMapIndex mapIndex) {
 
     const std::string mapName = dataMap[mapIndex];
+
+    Json data;
 
     // clear already-there data, so no repetition!
 

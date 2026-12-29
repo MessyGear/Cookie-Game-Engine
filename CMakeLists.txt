@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.10...3.50)
 
 # You can run this project on any OS except web
 
-project(Aaron)
+project(Game)
 
 include(FetchContent)
 
@@ -71,12 +71,12 @@ SOURCE_FILES
 
 
 
-add_executable(Aaron ${SOURCE_FILES})
-target_link_libraries(Aaron PRIVATE raylib raylib_nuklear nlohmann_json::nlohmann_json)
+add_executable(Game ${SOURCE_FILES})
+target_link_libraries(Game PRIVATE raylib raylib_nuklear nlohmann_json::nlohmann_json)
 
 target_compile_definitions(
 
-    Aaron PUBLIC 
+    Game PUBLIC 
     $<$<CONFIG:Debug>:DEBUG_ENABLED>
     $<$<CONFIG:RelWithDebInfo>:DEBUG_ENABLED>
 )
@@ -86,10 +86,10 @@ if(WIN32)
     # Thirdparty library for debugging
 
     file(COPY "libs/renderdoc/renderdoc.dll" DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
-    target_sources(Aaron PRIVATE windows/app.rc) 
+    target_sources(Game PRIVATE windows/app.rc) 
 elseif(APPLE)
 
-    target_link_options(Aaron PRIVATE $<$<CONFIG:Release>:-MACOSX_BUNDLE>)
+    target_link_options(Game PRIVATE $<$<CONFIG:Release>:-MACOSX_BUNDLE>)
 endif()
 
 

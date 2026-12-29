@@ -188,7 +188,7 @@ void NKHandler::updateElements() {
     const char *tileItems[] = {"WALL", "CLOCK", "COUCH", "STAND"};
 
     nk_label(nk, "TileType", NK_TEXT_LEFT);
-    Global::selectedtileTypeIndex = nk_slide_int(nk, 0, Global::selectedtileTypeIndex, Global::tileSrcPositions.size(), 1);
+    Global::selectedtileTypeIndex = nk_slide_int(nk, 0, Global::selectedtileTypeIndex, Global::tileMap.size(), 1);
 
     nk_label(nk, "Shaders", NK_TEXT_LEFT);
     Global::shaderIndex = nk_slide_int(nk, 0, Global::shaderIndex, 9, 1);

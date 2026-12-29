@@ -130,7 +130,7 @@ namespace Mouse {
 #define IMAGE_PLAYER_PATH "../assets/player/mushroom.png"
 #define IMAGE_PLAYER_MAX_FRAMES (Vector2) {8, 2}
 
-#define IMAGE_TILE_PATH "../assets/tiles/tileset.png"
+#define IMAGE_TILE_PATH "../assets/tiles/tiles.png"
 #define IMAGE_TILE_MAX_FRAMES (Vector2) {16, 16}
 
 #define IMAGE_GUI_PLATE_PATH "../assets/ui/gui_plates.png"
@@ -154,8 +154,12 @@ namespace Mouse {
 #define COL_ADJUST 0.1f
 #define CAMERA_BOX_ADJ (Rectangle) {170, 268, 400, 400}
 
+#define ROM_DATA_TILE_MAP "../data/map.json"
+
 #define DATA_PATH "../data/dat.json"
 #define JSON_INDENT 4
+
+#define DATA_IMAGE_TYPE_INDEX 4
 
 #define GREYSCALE_FRAG_PATH (const char *) "../shaders/greyscale.frag"
 #define FOG_FRAG_PATH (const char *) "../shaders/fog.frag"

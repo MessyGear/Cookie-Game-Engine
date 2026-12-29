@@ -20,18 +20,6 @@ void World::updateContext(const Vector2 cameraMovement) {
     tileManager.update(worldPos);
     graphicElements.update();
     particleManager.update();
-
-    Particle newParticle(
-        GetMousePosition(), 5.0f, 
-        {
-            (float) GetRandomValue(-200, 200) + GetMouseDelta().x * 3.0f,
-            (float) GetRandomValue(-200, 200) + GetMouseDelta().y * 3.0f
-        }
-    );
-
-    newParticle.draw();
-
-    particleManager.emit(newParticle);
 }
 
 void World::update(const Vector2 cameraMovement) {
