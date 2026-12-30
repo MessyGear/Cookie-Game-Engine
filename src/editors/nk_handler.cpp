@@ -27,7 +27,9 @@ void NKHandler::update() {
 
 void NKHandler::updateElements() {
 
-    nk_layout_row_static(nk, 50, 150, 1);
+    // ! #BUG When tile editor enters nk_window it still places tiles.
+
+    nk_layout_row_static(nk, 50, 150, 2);
 
     const char *fpsTypes[] = {
 
