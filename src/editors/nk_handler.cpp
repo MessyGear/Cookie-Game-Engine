@@ -189,8 +189,8 @@ void NKHandler::updateElements() {
 
     const char *tileItems[] = {"WALL", "CLOCK", "COUCH", "STAND"};
 
-    nk_label(nk, ("TileType: " + Utils::toString((int) Global::selectedtileTypeIndex)).c_str(), NK_TEXT_LEFT);
-    Global::selectedtileTypeIndex = nk_slide_int(nk, 0, Global::selectedtileTypeIndex, MAX_NUM_TILES_IDS, 1);
+    nk_label(nk, ("TileType: " + Utils::toString((int) Global::selectedTileID)).c_str(), NK_TEXT_LEFT);
+    Global::selectedTileID = nk_slide_int(nk, 0, Global::selectedTileID, MAX_NUM_TILES_IDS, 1);
 
 
     nk_label(nk, "Shaders", NK_TEXT_LEFT);

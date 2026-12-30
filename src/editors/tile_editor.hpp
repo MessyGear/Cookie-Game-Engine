@@ -13,6 +13,7 @@ class TileEditor {
         ~TileEditor();
 
         void update(const Vector2 worldPos);
+        void draw();
 
     private:
 

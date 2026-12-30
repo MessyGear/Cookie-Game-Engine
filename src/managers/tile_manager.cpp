@@ -24,6 +24,8 @@ void TileManager::draw() {
 
         tile.draw();
     }
+
+    tileEditor.draw();
 }
 
 void TileManager::move(const Vector2 movement) {

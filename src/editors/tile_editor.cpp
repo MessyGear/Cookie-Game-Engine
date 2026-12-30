@@ -38,16 +38,16 @@ void TileEditor::update(const Vector2 worldPos) {
 
     if(IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
 
-        // TODO: remove this line
-        const int selectedType = Global::selectedtileTypeIndex;
-
         for(auto &tile : tiles) {
 
-            if(CheckCollisionPointRec(GetMousePosition(), tile.getObject()) && selectedType == tile.getID())
+            if(
+                CheckCollisionPointRec(GetMousePosition(), tile.getObject()) 
+                && Global::selectedTileID == tile.getID()
+            )
                 return;
         }
 
-        tiles.push_back(Tile({tilePlacerRect.x, tilePlacerRect.y}, selectedType));
+        tiles.push_back(Tile({tilePlacerRect.x, tilePlacerRect.y}, Global::selectedTileID));
     } else if(IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) {
 
         for(auto it = tiles.begin(); it < tiles.end(); it++) {
@@ -65,13 +65,32 @@ void TileEditor::update(const Vector2 worldPos) {
 
             if(CheckCollisionPointRec(GetMousePosition(), tile.getObject())) {
 
-                Global::selectedtileTypeIndex = tile.getID();
+                Global::selectedTileID = tile.getID();
                 return;
             }
         }
     }
 
     // middle of writing code and got a power cut :(
+}
+
+void TileEditor::draw() {
+
+    if(!enable)
+        return;
 
     Utils::debugRect(tilePlacerRect);
+
+    DrawTexturePro(
+        Textures::texture[Global::tileMap[Global::selectedTileID].imageIndex].texture,
+        Global::tileMap[Global::selectedTileID].srcRect,
+        {
+            tilePlacerRect.x,
+            tilePlacerRect.y,
+            Global::tileMap[Global::selectedTileID].srcRect.width,
+            Global::tileMap[Global::selectedTileID].srcRect.height
+        },
+        {0.0f, 0.0f}, 0.0f,
+        WHITE
+    );
 }

@@ -3,14 +3,14 @@
 Tile::Tile(Vector2 position, int id): 
     Sprite({
         position.x, position.y, 
-        Global::tileMap[id].srcPos.width, 
-        Global::tileMap[id].srcPos.height
+        Global::tileMap[id].srcRect.width, 
+        Global::tileMap[id].srcRect.height
     }, Global::tileMap[id].imageIndex)
 {
 
     this->id = id;
 
-    srcRect = Global::tileMap[id].srcPos;
+    srcRect = Global::tileMap[id].srcRect;
     hitBoxOffsets = Global::tileMap[id].hitBoxOffsets;
 }
 
@@ -32,13 +32,13 @@ void Tile::move(const Vector2 newVelocity) {
 
 #ifdef DEBUG_ENABLED
 
-    srcRect.x = Global::tileMap[id].srcPos.x;
-    srcRect.y = Global::tileMap[id].srcPos.y;
-    srcRect.width = Global::tileMap[id].srcPos.width;
-    srcRect.height = Global::tileMap[id].srcPos.height;
+    srcRect.x = Global::tileMap[id].srcRect.x;
+    srcRect.y = Global::tileMap[id].srcRect.y;
+    srcRect.width = Global::tileMap[id].srcRect.width;
+    srcRect.height = Global::tileMap[id].srcRect.height;
 
-    object.width = Global::tileMap[id].srcPos.width; 
-    object.height = Global::tileMap[id].srcPos.height;
+    object.width = Global::tileMap[id].srcRect.width; 
+    object.height = Global::tileMap[id].srcRect.height;
 
     hitBoxOffsets = Global::tileMap[id].hitBoxOffsets;
 #endif

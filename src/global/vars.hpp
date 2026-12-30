@@ -16,7 +16,7 @@ namespace Global {
     inline Rectangle THE_DEBUG_RECT = {0, 0, 0, 0};
     inline Vector2 THE_DEBUG_VECTOR = {0, 0};
     
-    inline int selectedtileTypeIndex = 0;
+    inline int selectedTileID = 0;
 
     inline bool isDebugRectEnabled = true;
 
