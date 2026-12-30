@@ -79,6 +79,8 @@ namespace Utils {
 
     void debugRect(Rectangle object);
 
+    void debugLineRect(Rectangle object);
+
     void exitApp(const std::string errorInfo);
 
     Vector2 convertToGLCoords(const Vector2 object);
@@ -154,7 +156,7 @@ namespace Mouse {
 #define COL_ADJUST 0.1f
 #define CAMERA_BOX_ADJ (Rectangle) {170, 268, 400, 400}
 
-#define ROM_DATA_TILE_MAP "../data/map.json"
+#define ROM_DATA_TILE_MAP "../data/rom/map.jsonc"
 
 #define DATA_PATH "../data/dat.json"
 #define JSON_INDENT 4

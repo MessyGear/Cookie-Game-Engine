@@ -152,6 +152,11 @@ void Utils::debugRect(Rectangle object) {
     DrawRectangleRec(object, {255, 0, 0, 100});
 }
 
+void Utils::debugLineRect(Rectangle object) {
+
+    DrawRectangleLinesEx(object, 10.0f, {255, 0, 0, 100});
+}
+
 bool Mouse::isHovering(const Rectangle object) {
 
     return CheckCollisionPointRec(GetMousePosition(), object);

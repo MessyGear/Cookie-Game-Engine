@@ -10,8 +10,10 @@ Tile::Tile(Vector2 position, TileType type):
 
     this->type = type;
 
-    srcRect.x = Textures::texture[ImageIndex::TILE].GetFrameSize().x * Global::tileMap[type].srcPos.x;
-    srcRect.y = Textures::texture[ImageIndex::TILE].GetFrameSize().y * Global::tileMap[type].srcPos.y;
+    srcRect.x = Global::tileMap[type].srcPos.x;
+    srcRect.y = Global::tileMap[type].srcPos.y;
+    srcRect.width = Global::tileMap[type].srcPos.width;
+    srcRect.height = Global::tileMap[type].srcPos.height;
 }
 
 void Tile::update() {
@@ -27,6 +29,13 @@ void Tile::move(const Vector2 newVelocity) {
     object.y += velocity.y * GetFrameTime();
 
     velocity = {0, 0};
+
+    // Debug stuff
+
+    srcRect.x = Global::tileMap[type].srcPos.x;
+    srcRect.y = Global::tileMap[type].srcPos.y;
+    srcRect.width = Global::tileMap[type].srcPos.width;
+    srcRect.height = Global::tileMap[type].srcPos.height;
 }
 
 void Tile::draw() {
@@ -37,7 +46,7 @@ void Tile::draw() {
         WHITE
     );
 
-    // Utils::debugRect(hitBox);
+    Utils::debugRect(hitBox);
 }
 
 void Tile::updateHitBox() {

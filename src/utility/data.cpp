@@ -22,24 +22,21 @@ Data::Data(
 
 void Data::readROMData() {
 
-    std::ifstream file("../data/ee.json");
+    std::ifstream file(ROM_DATA_TILE_MAP);
 
-    std::ifstream file2(DATA_PATH);
-
-    Json data2 = Json::parse(file2);
-    Json data = Json::parse(file);
+    Json data = Json::parse(file, nullptr, true, true);
 
     for(int i = 0; i < data["numOfTiles"]; i++) {
 
         Global::tileMap[(TileType) i] = {
 
             {
-                data["mapTile"][Utils::toString(i)][0],
-                data["mapTile"][Utils::toString(i)][1],
-                data["mapTile"][Utils::toString(i)][2],
-                data["mapTile"][Utils::toString(i)][3],
+                data["mapTiles"][Utils::toString(i)][0],
+                data["mapTiles"][Utils::toString(i)][1],
+                data["mapTiles"][Utils::toString(i)][2],
+                data["mapTiles"][Utils::toString(i)][3],
             },
-            data["mapTile"][Utils::toString(i)][DATA_IMAGE_TYPE_INDEX]
+            data["mapTiles"][Utils::toString(i)][DATA_IMAGE_TYPE_INDEX]
         };
     }
 
@@ -203,7 +200,7 @@ void Data::readData(DataMapIndex mapIndex) {
 #ifdef DEBUG_ENABLED
 
 void Data::update() {
-
+    
     if(Global::readData) {
         readData(DataMapIndex::DEV_MAP);
         Global::readData = false;
@@ -213,5 +210,8 @@ void Data::update() {
         writeData(DataMapIndex::DEV_MAP);
         Global::writeData = false;
     }
+
+    if(IsKeyPressed(KEY_N))
+        readROMData();
 }
 #endif
