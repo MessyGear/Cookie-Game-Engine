@@ -156,12 +156,12 @@ namespace Mouse {
 #define COL_ADJUST 0.1f
 #define CAMERA_BOX_ADJ (Rectangle) {170, 268, 400, 400}
 
-#define ROM_DATA_TILE_MAP "../data/rom/map.jsonc"
+#define ROM_DATA_TILE_MAP "../data/rom/tile_map.jsonc"
+
+#define MAX_NUM_TILES_IDS 32
 
 #define DATA_PATH "../data/dat.json"
 #define JSON_INDENT 4
-
-#define DATA_IMAGE_TYPE_INDEX 4
 
 #define GREYSCALE_FRAG_PATH (const char *) "../shaders/greyscale.frag"
 #define FOG_FRAG_PATH (const char *) "../shaders/fog.frag"

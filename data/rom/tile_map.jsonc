@@ -1,0 +1,39 @@
+{
+    // Written by-hand 
+
+    "maxFrames" : {
+
+        "x": 12,
+        "y": 12
+    },
+
+    /*
+    Follow this rule (all ints):
+    {
+        "srcRect" : [x, y, width, height, imageType],
+        "hitBoxOffsets" : [x, y, width, height]
+    }
+    */
+    
+    // So boring, I quit <- Comes back after an hour
+
+    "mapTiles" : {
+
+        // Tiles
+
+        "0" : {
+
+            "imageType" : 1,
+            "srcRect" : [19, 31, 95, 84],
+            "hitBoxOffsets" : [0, 0, 0, 0]
+        },
+        "1" : {
+
+            "imageType" : 1,
+            "srcRect" : [13, 158, 100, 84],
+            "hitBoxOffsets" : [0, 0, 0, 0]
+        }
+    }, 
+
+    "numOfTiles" : 2
+}

@@ -11,7 +11,7 @@ class Tile : public Sprite {
 
     public:
 
-        Tile(Vector2 position, TileType type);
+        Tile(Vector2 position, int id);
 
         void update();
         void draw();
@@ -19,12 +19,13 @@ class Tile : public Sprite {
 
         Rectangle getHitBox() const { return hitBox; };
 
-        TileType getType() const { return type; };
+        int getID() const { return id; };
 
     private:
 
         void updateHitBox();
 
-        TileType type;
+        int id;
         Rectangle hitBox;
+        Rectangle hitBoxOffsets;
 };

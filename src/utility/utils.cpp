@@ -149,6 +149,8 @@ Vector2 Utils::getMousePosForOpenGL() {
 
 void Utils::debugRect(Rectangle object) {
 
+
+
     DrawRectangleRec(object, {255, 0, 0, 100});
 }
 

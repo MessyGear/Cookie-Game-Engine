@@ -26,17 +26,25 @@ void Data::readROMData() {
 
     Json data = Json::parse(file, nullptr, true, true);
 
+    Global::tileMap.clear();
+
     for(int i = 0; i < data["numOfTiles"]; i++) {
 
-        Global::tileMap[(TileType) i] = {
+        Global::tileMap[i] = {
 
             {
-                data["mapTiles"][Utils::toString(i)][0],
-                data["mapTiles"][Utils::toString(i)][1],
-                data["mapTiles"][Utils::toString(i)][2],
-                data["mapTiles"][Utils::toString(i)][3],
+                data["mapTiles"][Utils::toString(i)]["srcRect"][0],
+                data["mapTiles"][Utils::toString(i)]["srcRect"][1],
+                data["mapTiles"][Utils::toString(i)]["srcRect"][2],
+                data["mapTiles"][Utils::toString(i)]["srcRect"][3],
             },
-            data["mapTiles"][Utils::toString(i)][DATA_IMAGE_TYPE_INDEX]
+            {
+                data["mapTiles"][Utils::toString(i)]["hitBoxOffsets"][0],
+                data["mapTiles"][Utils::toString(i)]["hitBoxOffsets"][1],
+                data["mapTiles"][Utils::toString(i)]["hitBoxOffsets"][2],
+                data["mapTiles"][Utils::toString(i)]["hitBoxOffsets"][3],
+            },
+            data["mapTiles"][Utils::toString(i)]["imageType"]
         };
     }
 
@@ -78,7 +86,7 @@ void Data::writeData(DataMapIndex mapIndex) {
                     },
                 },
                 {
-                    "type", tile.getType()
+                    "id", tile.getID()
                 }
             }
         );
@@ -159,7 +167,7 @@ void Data::readData(DataMapIndex mapIndex) {
         tiles.push_back(
             Tile(
                 {tiledata["position"]["x"], tiledata["position"]["y"]},
-                tiledata["type"]
+                tiledata["id"]
             )
         );
     }

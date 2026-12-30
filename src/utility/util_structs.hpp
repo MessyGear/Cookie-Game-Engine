@@ -28,6 +28,7 @@ namespace Utils {
     struct TileData {
 
         Rectangle srcPos;
+        Rectangle hitBoxOffsets;
         ImageIndex imageIndex = ImageIndex::TILE;
     };
 

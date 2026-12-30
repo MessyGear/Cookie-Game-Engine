@@ -18,7 +18,9 @@ namespace Global {
     
     inline int selectedtileTypeIndex = 0;
 
-    inline bool hackerMode = false;
+    inline bool isDebugRectEnabled = true;
+
+    inline bool hackerMode = true;
     inline int shaderIndex = 8;
 
     inline FPSTYPE fpsType = FPSTYPE::SIXTY_FPS;

@@ -4,5 +4,7 @@
 
 namespace Global {
 
-    extern std::unordered_map<TileType, Utils::TileData> tileMap;
+    // int is tile id
+
+    inline std::unordered_map<int, Utils::TileData> tileMap;
 }

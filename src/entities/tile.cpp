@@ -1,19 +1,17 @@
 #include "tile.hpp"
 
-Tile::Tile(Vector2 position, TileType type): 
+Tile::Tile(Vector2 position, int id): 
     Sprite({
         position.x, position.y, 
-        (float) Textures::texture[ImageIndex::TILE].GetFrameSize().x, 
-        (float) Textures::texture[ImageIndex::TILE].GetFrameSize().y
-    }, ImageIndex::TILE)
+        Global::tileMap[id].srcPos.width, 
+        Global::tileMap[id].srcPos.height
+    }, Global::tileMap[id].imageIndex)
 {
 
-    this->type = type;
+    this->id = id;
 
-    srcRect.x = Global::tileMap[type].srcPos.x;
-    srcRect.y = Global::tileMap[type].srcPos.y;
-    srcRect.width = Global::tileMap[type].srcPos.width;
-    srcRect.height = Global::tileMap[type].srcPos.height;
+    srcRect = Global::tileMap[id].srcPos;
+    hitBoxOffsets = Global::tileMap[id].hitBoxOffsets;
 }
 
 void Tile::update() {
@@ -30,15 +28,25 @@ void Tile::move(const Vector2 newVelocity) {
 
     velocity = {0, 0};
 
-    // Debug stuff
+    // Debug stuff (like literally)
 
-    srcRect.x = Global::tileMap[type].srcPos.x;
-    srcRect.y = Global::tileMap[type].srcPos.y;
-    srcRect.width = Global::tileMap[type].srcPos.width;
-    srcRect.height = Global::tileMap[type].srcPos.height;
+#ifdef DEBUG_ENABLED
+
+    srcRect.x = Global::tileMap[id].srcPos.x;
+    srcRect.y = Global::tileMap[id].srcPos.y;
+    srcRect.width = Global::tileMap[id].srcPos.width;
+    srcRect.height = Global::tileMap[id].srcPos.height;
+
+    object.width = Global::tileMap[id].srcPos.width; 
+    object.height = Global::tileMap[id].srcPos.height;
+
+    hitBoxOffsets = Global::tileMap[id].hitBoxOffsets;
+#endif
 }
 
 void Tile::draw() {
+
+    // Don't mind the gap, I got a gap in my mind, hahhhah I'm so funny.
 
     DrawTextureRec(
         Textures::texture[ImageIndex::TILE].texture,
@@ -46,15 +54,18 @@ void Tile::draw() {
         WHITE
     );
 
+    if(!Global::isDebugRectEnabled)
+        return;
+
     Utils::debugRect(hitBox);
 }
 
 void Tile::updateHitBox() {
 
     hitBox = {
-        object.x,
-        object.y,
-        object.width,
-        object.height,
+        object.x - hitBoxOffsets.x,
+        object.y - hitBoxOffsets.y,
+        object.width - hitBoxOffsets.width,
+        object.height - hitBoxOffsets.height,
     };
 }

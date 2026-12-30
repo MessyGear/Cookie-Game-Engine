@@ -38,11 +38,12 @@ void TileEditor::update(const Vector2 worldPos) {
 
     if(IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
 
-        TileType selectedType = static_cast<TileType>(Global::selectedtileTypeIndex);
+        // TODO: remove this line
+        const int selectedType = Global::selectedtileTypeIndex;
 
         for(auto &tile : tiles) {
 
-            if(CheckCollisionPointRec(GetMousePosition(), tile.getObject()) && selectedType == tile.getType())
+            if(CheckCollisionPointRec(GetMousePosition(), tile.getObject()) && selectedType == tile.getID())
                 return;
         }
 
@@ -64,11 +65,13 @@ void TileEditor::update(const Vector2 worldPos) {
 
             if(CheckCollisionPointRec(GetMousePosition(), tile.getObject())) {
 
-                Global::selectedtileTypeIndex = static_cast<int>(tile.getType());
+                Global::selectedtileTypeIndex = tile.getID();
                 return;
             }
         }
     }
+
+    // middle of writing code and got a power cut :(
 
     Utils::debugRect(tilePlacerRect);
 }

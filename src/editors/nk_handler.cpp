@@ -175,6 +175,8 @@ void NKHandler::updateElements() {
         }
     }
 
+    nk_checkbox_label(nk, "DEBUG RECT", &Global::isDebugRectEnabled);
+
     nk_label(nk, "RECT", NK_TEXT_LEFT);
     Global::THE_DEBUG_RECT.x = nk_slide_float(nk, -400, Global::THE_DEBUG_RECT.x, 400.0f, 1.0f);
     Global::THE_DEBUG_RECT.y = nk_slide_float(nk, -400, Global::THE_DEBUG_RECT.y, 400.0f, 1.0f);
@@ -188,7 +190,7 @@ void NKHandler::updateElements() {
     const char *tileItems[] = {"WALL", "CLOCK", "COUCH", "STAND"};
 
     nk_label(nk, ("TileType: " + Utils::toString((int) Global::selectedtileTypeIndex)).c_str(), NK_TEXT_LEFT);
-    Global::selectedtileTypeIndex = nk_slide_int(nk, 0, Global::selectedtileTypeIndex, Global::tileMap.size(), 1);
+    Global::selectedtileTypeIndex = nk_slide_int(nk, 0, Global::selectedtileTypeIndex, MAX_NUM_TILES_IDS, 1);
 
 
     nk_label(nk, "Shaders", NK_TEXT_LEFT);

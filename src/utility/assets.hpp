@@ -82,48 +82,51 @@ enum class UniformIndex {
     RAYTRACER_RECT_8,
 };
 
-struct Uniform {
+inline namespace Assets {
 
-    int loc;
-    void *data;
-    std::string name;
-    ShaderIndex shader;
-};
+    struct Uniform {
 
-struct TextureData {
-    
-    Texture2D texture;
-    Vector2 amountOfFrames;
+        int loc;
+        void *data;
+        std::string name;
+        ShaderIndex shader;
+    };
 
-    Vector2 GetFrameSize() {
+    struct TextureData {
+        
+        Texture2D texture;
+        Vector2 amountOfFrames;
 
-       return {texture.width / amountOfFrames.x, texture.height / amountOfFrames.y};
+        Vector2 GetFrameSize() {
+
+        return {texture.width / amountOfFrames.x, texture.height / amountOfFrames.y};
+        }
+    };
+
+    namespace AssetsLoader {
+
+        void load();
     }
-};
 
-namespace AssetsLoader {
+    namespace Textures {
+        
+        extern std::map<ImageIndex, TextureData> texture;
 
-    void load();
-}
+        void loadTextures();
 
-namespace Textures {
-    
-    extern std::map<ImageIndex, TextureData> texture;
+        Texture2D getScaledTexture(std::string path, int scale);
+    }
 
-    void loadTextures();
+    namespace Shaders {
 
-    Texture2D getScaledTexture(std::string path, int scale);
-}
+        extern std::map<ShaderIndex, Shader> shader;
+        extern std::map<UniformIndex, Uniform> uniforms;
 
-namespace Shaders {
+        // Using fast calling reg
 
-    extern std::map<ShaderIndex, Shader> shader;
-    extern std::map<UniformIndex, Uniform> uniforms;
+        void __stdcall  compileShaders();
 
-    // Using fast calling reg
-
-    void __stdcall  compileShaders();
-
-    void _getUniforms();
-    void _setUniformsStr();
+        void _getUniforms();
+        void _setUniformsStr();
+    }
 }
