@@ -30,7 +30,8 @@ class Data {
             Rectangle &playerObject, 
             Vector2 &worldPos,
             std::vector<Rectangle> &shadowBoxes,
-            std::vector<Utils::LightSource> &lightSources
+            std::vector<Utils::LightSource> &lightSources,
+            Json &dialogData
         );
 
         void readROMData();
@@ -48,7 +49,12 @@ class Data {
         
     private:
 
+        void readROMTileMap();
+        void readROMDialogData();
+
         // Remove the J in Json, it is spoolilious.
+
+        Json &dialogData;
 
         std::vector<Tile> &tiles;
         Rectangle &playerObject;

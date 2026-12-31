@@ -49,7 +49,8 @@ class Game {
             player.getObject_r(), 
             world.getWorldPos_r(),
             renderer.giveGraphicElements_r().shadowBoxes,
-            renderer.giveGraphicElements_r().lightSources
+            renderer.giveGraphicElements_r().lightSources,
+            dialog.giveDailogData_r()
         );
 
 #ifdef PLATFORM_WEB
@@ -72,5 +73,4 @@ class Game {
         void applyGraphics();
 
         NKHandler nkHandler;
-
 };

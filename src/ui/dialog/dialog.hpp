@@ -2,6 +2,9 @@
 #include <raylib.h>
 #include "../ui.hpp"
 #include "../../global/global_all.hpp"
+#include <nlohmann/json.hpp>
+
+using Json = nlohmann::json;
 
 namespace UI {
 
@@ -15,14 +18,31 @@ namespace UI {
             void update();
             void draw();
 
+            Json &giveDailogData_r() { return dialogData; };
+
+            void setCurrentDialog(const DialogName newDialog);
+
         private:
 
-            std::string sample = "How Dare you betray your master!!!";
-            std::string name = "Hello World:";
+            void initDialogNameMap();
+            void moveToNextSpeech();
+
+            bool finishedDialog;
+
+            std::map<DialogName, std::string> dialogNameMap;
+            std::vector<std::string> words;
+
+            DialogName currentDialog;
+            int currentSpeechIndex;
+
+            std::string currentWholeSpeech;
+            std::string currentCharName;
             std::string currentSentence;
 
-            int wordIt = 0;
+            Json dialogData;
+            int wordIt;
             float timeStamp = GetTime();
+
 
     };
 }

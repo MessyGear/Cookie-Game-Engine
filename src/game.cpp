@@ -13,6 +13,8 @@ Game::Game() {
     SetExitKey(KEY_NULL);
     data.readData(DataMapIndex::DEV_MAP);
 
+    dialog.setCurrentDialog(DialogName::DEBUG_TESTER);
+
 #ifdef PLATFORM_WEB
 
     webGame_p = this;

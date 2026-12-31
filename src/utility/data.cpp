@@ -5,10 +5,11 @@ Data::Data(
     Rectangle &playerObject, 
     Vector2 &worldPos,
     std::vector<Rectangle> &shadowBoxes,
-    std::vector<Utils::LightSource> &lightSources
+    std::vector<Utils::LightSource> &lightSources,
+    Json &dialogData
 ): 
     tiles(tiles), playerObject(playerObject), worldPos(worldPos), 
-    shadowBoxes(shadowBoxes), lightSources(lightSources)    
+    shadowBoxes(shadowBoxes), lightSources(lightSources), dialogData(dialogData)    
 {
 
     // Using camelCase for json files, please do not mess it up
@@ -22,31 +23,8 @@ Data::Data(
 
 void Data::readROMData() {
 
-    std::ifstream file(ROM_DATA_TILE_MAP);
-
-    Json data = Json::parse(file, nullptr, true, true);
-
-    Global::tileMap.clear();
-
-    for(int i = 0; i < data["numOfTiles"]; i++) {
-
-        Global::tileMap[i] = {
-
-            {
-                data["mapTiles"][Utils::toString(i)]["srcRect"][0],
-                data["mapTiles"][Utils::toString(i)]["srcRect"][1],
-                data["mapTiles"][Utils::toString(i)]["srcRect"][2],
-                data["mapTiles"][Utils::toString(i)]["srcRect"][3],
-            },
-            {
-                data["mapTiles"][Utils::toString(i)]["hitBoxOffsets"][0],
-                data["mapTiles"][Utils::toString(i)]["hitBoxOffsets"][1],
-                data["mapTiles"][Utils::toString(i)]["hitBoxOffsets"][2],
-                data["mapTiles"][Utils::toString(i)]["hitBoxOffsets"][3],
-            },
-            data["mapTiles"][Utils::toString(i)]["imageType"]
-        };
-    }
+    readROMTileMap();
+    readROMDialogData();
 
 }
 
@@ -222,4 +200,43 @@ void Data::update() {
     if(IsKeyPressed(KEY_N))
         readROMData();
 }
+
 #endif
+
+void Data::readROMTileMap() {
+
+    std::ifstream file(ROM_DATA_TILE_MAP);
+
+    Json data = Json::parse(file, nullptr, true, true);
+
+    Global::tileMap.clear();
+
+    for(int i = 0; i < data["numOfTiles"]; i++) {
+
+        Global::tileMap[i] = {
+
+            {
+                data["mapTiles"][Utils::toString(i)]["srcRect"][0],
+                data["mapTiles"][Utils::toString(i)]["srcRect"][1],
+                data["mapTiles"][Utils::toString(i)]["srcRect"][2],
+                data["mapTiles"][Utils::toString(i)]["srcRect"][3],
+            },
+            {
+                data["mapTiles"][Utils::toString(i)]["hitBoxOffsets"][0],
+                data["mapTiles"][Utils::toString(i)]["hitBoxOffsets"][1],
+                data["mapTiles"][Utils::toString(i)]["hitBoxOffsets"][2],
+                data["mapTiles"][Utils::toString(i)]["hitBoxOffsets"][3],
+            },
+            data["mapTiles"][Utils::toString(i)]["imageType"]
+        };
+    }
+}
+
+void Data::readROMDialogData() {
+
+    std::ifstream file(ROM_DATA_DAILOG);
+
+    dialogData = Json::parse(file, nullptr, true, true);
+    
+    // hrjtuiirjhfjfpituorjkfkkkpjhkcirooe'wpgorjlluupp7iulky965905jgjk
+}

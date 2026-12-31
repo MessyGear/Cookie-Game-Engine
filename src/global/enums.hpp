@@ -8,6 +8,11 @@ enum class FPSTYPE {
    MAXFPS
 };
 
+enum class DialogName {
+
+    DEBUG_TESTER = 0
+};
+
 enum class Dir {
 
     LEFT = 0,

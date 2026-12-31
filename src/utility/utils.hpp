@@ -169,6 +169,7 @@ namespace Mouse {
 #define CAMERA_BOX_ADJ (Rectangle) {170, 268, 400, 400}
 
 #define ROM_DATA_TILE_MAP "../data/rom/tile_map.jsonc"
+#define ROM_DATA_DAILOG "../data/rom/dialogs.jsonc"
 
 #define MAX_NUM_TILES_IDS 32
 
@@ -230,5 +231,5 @@ namespace Mouse {
 // UI offsets
 
 #define DIALOG_UI_OFFSET_BASE {400, 17}
-#define DIALOG_UI_OFFSET_NAME {389, 55}
-#define DIALOG_UI_OFFSET_MAIN_TEXT {220, 55}
+#define DIALOG_UI_OFFSET_NAME (Vector2) {389.0f, 55.0f}
+#define DIALOG_UI_OFFSET_MAIN_TEXT (Vector2) {17.0f, 55.0f}

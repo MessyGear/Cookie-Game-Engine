@@ -4,10 +4,9 @@
 
     "numOfSpeeches" : 1,
 
-    "speeches" : [
+    "speeches" : {
 
-        {
-            "name" : "Debug Tester",
+        "debugTester" : {
 
             // Using eng-uk for speeches.
 
@@ -27,7 +26,6 @@
                 }
             ]
         }
-
-    ]
+    }
 
 }
