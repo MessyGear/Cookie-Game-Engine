@@ -2,6 +2,8 @@
 #include <raylib.h>
 #include <iostream>
 #include <unordered_map>
+#include <sstream>
+#include <vector>
 #include <assert.h>
 #include <fstream>
 #include "../global/enums.hpp"
@@ -87,6 +89,16 @@ namespace Utils {
     Vector3 convertToGLColor(const Vector3 color);
 
     Rectangle convertToGLRect(const Rectangle object);
+
+    Vector2 uiCoordsStatic(const Vector2 offset);
+    Vector2 uiCoordsStaticForYOnly(const Vector2 offset);
+    Vector2 uiCoordsStaticForXOnly(const Vector2 offset);
+    
+    Vector2 uiCoordsStaticMid(const Vector2 offset);
+    Vector2 uiCoordsStaticForYOnlyMid(const Vector2 offset);
+    Vector2 uiCoordsStaticForXOnlyMid(const Vector2 offset);
+
+    std::vector<std::string> strSplit(std::string string);
 
     Color getRandomColor();
 
@@ -211,5 +223,12 @@ namespace Mouse {
 #define LIGHT_POS_START_INDEX 12
 #define LIGHT_POS_STRIDE 2
 
+#define JETBRIANS_FONT_PATH "../assets/font/jetBrains_mono.ttf"
 
 #define FONT_SIZE_FOR_NUK 20
+
+// UI offsets
+
+#define DIALOG_UI_OFFSET_BASE {400, 17}
+#define DIALOG_UI_OFFSET_NAME {389, 55}
+#define DIALOG_UI_OFFSET_MAIN_TEXT {220, 55}

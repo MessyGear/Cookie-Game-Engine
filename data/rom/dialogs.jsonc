@@ -1,0 +1,33 @@
+{
+    
+    // Written by-hand
+
+    "numOfSpeeches" : 1,
+
+    "speeches" : [
+
+        {
+            "name" : "Debug Tester",
+
+            // Using eng-uk for speeches.
+
+            // Setting the value above the main speeches crashes program.
+            "numOfDailogs" : 2, 
+
+            "main" : [
+
+                {
+                    "charName" : "Andy",
+                    "eng" : "Hey There, It's great weather today!",
+                    "esp" : "Hola, Me gustaria voy Londres porque es muy buen tiempo"
+                },
+                {
+                    "charName" : "Handy",
+                    "eng" : "I know... it's time for an adventure. Hello World"
+                }
+            ]
+        }
+
+    ]
+
+}

@@ -12,6 +12,7 @@
 #include "graphics/renderer.hpp"
 #include "other/parellex_background.hpp"
 #include "ui/ui.hpp"
+#include "ui/dialog/dialog.hpp"
 #include "global/data_maps.hpp"
 #ifdef PLATFORM_WEB
 
@@ -41,6 +42,8 @@ class Game {
 
         ParticleManager &particleManager = world.giveParticleManager_r();
 
+        UI::Dialog dialog;
+
         Data data = Data(
             world.giveTiles_r(), 
             player.getObject_r(), 
@@ -56,8 +59,6 @@ class Game {
     static void webLoop();
 
 #endif
-
-        Texture2D classicImage = LoadTexture("../assets/example/circle.png");
 
         void handleUpdating();
 

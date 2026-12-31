@@ -51,6 +51,76 @@ Rectangle Utils::convertToGLRect(const Rectangle object) {
     };
 }
 
+Vector2 Utils::uiCoordsStatic(const Vector2 offset) {
+
+    return {
+
+        (float) GetScreenWidth() - offset.x,
+        (float) GetScreenHeight() - offset.y
+    };
+}
+
+Vector2 Utils::uiCoordsStaticForYOnly(const Vector2 offset) {
+
+    return {
+
+        offset.x,
+        (float) GetScreenHeight() - offset.y
+    };
+}
+
+Vector2 Utils::uiCoordsStaticForXOnly(const Vector2 offset) {
+
+    return {
+
+        (float) GetScreenWidth() - offset.x,
+        offset.y
+    };
+}
+
+Vector2 Utils::uiCoordsStaticMid(const Vector2 offset) {
+
+    return {
+
+        (float) (GetScreenWidth() / 2.0f) - offset.x,
+        (float) (GetScreenHeight() / 2.0f) - offset.y
+    };
+}
+
+Vector2 Utils::uiCoordsStaticForYOnlyMid(const Vector2 offset) {
+
+    return {
+
+        offset.x,
+        (float) (GetScreenHeight() / 2.0f) - offset.y
+    };
+}
+
+Vector2 Utils::uiCoordsStaticForXOnlyMid(const Vector2 offset) {
+
+    return {
+
+        (float) (GetScreenWidth() / 2.0f) - offset.x,
+        (float) offset.y
+    };
+}
+
+std::vector<std::string> Utils::strSplit(std::string string) {
+
+    std::stringstream stream(string);
+
+    std::string word;
+
+    std::vector<std::string> words;
+
+    while(stream >> word) {
+
+        words.push_back(word);
+    }
+
+    return words;
+}
+
 Color Utils::getRandomColor() {
 
     return {

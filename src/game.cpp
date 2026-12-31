@@ -8,6 +8,8 @@ Game *Game::webGame_p = nullptr;
 
 Game::Game() {
 
+    Global::font = LoadFont(JETBRIANS_FONT_PATH);
+
     SetExitKey(KEY_NULL);
     data.readData(DataMapIndex::DEV_MAP);
 
@@ -39,12 +41,12 @@ void Game::webLoop() {
 void Game::handleUpdating() {
 
     nkHandler.update();
+    updateGame();
 
     BeginDrawing();
     {
         ClearBackground(BLACK);
 
-        updateGame();
         applyGraphics();
 
 
@@ -95,6 +97,8 @@ void Game::updateGame() {
 
 #endif
 
+    dialog.update();
+
     // world.setpickedTile((TileType) Utils::selectedtileTypeIndex);
     // data.writeData(DataMapIndex::DEV_MAP);
 }
@@ -107,8 +111,9 @@ void Game::drawGame() {
 
 void Game::drawUI() {
 
-    UI::drawBases({Global::THE_DEBUG_RECT.x, Global::THE_DEBUG_RECT.y}, {6, 3});
+    // UI::drawBases({Global::THE_DEBUG_RECT.x, Global::THE_DEBUG_RECT.y}, {6, 3});
     button.draw();
+    dialog.draw();
 }
 
 void Game::applyGraphics() {    
