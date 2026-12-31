@@ -102,6 +102,16 @@
             "problemMatcher": []
         },
         {
+            "label": "Cmake Full Web HTML (Ninja - Debug)",
+            "type": "shell",
+            "command": "clear; emcmake cmake -S . -B web -G Ninja -DPLATFORM=Web -DCMAKE_BUILD_TYPE=Debug; cmake --build web --parallel",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
             "label": "Cmake Configure Web (Make)",
             "type": "shell",
             "command": "emcmake cmake -S . -B web -DPLATFORM=Web -DCMAKE_BUILD_TYPE=Release",

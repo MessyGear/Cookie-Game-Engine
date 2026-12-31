@@ -69,10 +69,17 @@ SOURCE_FILES
     # libs/reloader/hot_reload.hpp
 )
 
+# set(CMAKE_CXX20_STANDARD_COMPILE_OPTION "-std:c++latest")
+# set(CMAKE_CXX20_EXTENSION_COMPILE_OPTION "-std:c++latest")
 
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 
 add_executable(Game ${SOURCE_FILES})
 target_link_libraries(Game PRIVATE raylib raylib_nuklear nlohmann_json::nlohmann_json)
+
 
 target_compile_definitions(
 
@@ -80,8 +87,27 @@ target_compile_definitions(
     $<$<CONFIG:Debug>:DEBUG_ENABLED>
     $<$<CONFIG:RelWithDebInfo>:DEBUG_ENABLED>
 )
+if(${PLATFORM} STREQUAL "Web")
 
-if(WIN32)
+    set(CMAKE_EXECUTABLE_SUFFIX ".html")
+
+    # Don't clean this code or it will haunt you in your nightmares.
+
+    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} 
+        -s USE_GLFW=3 -s ASSERTIONS=1 -s WASM=1 
+        -s ASYNCIFY 
+        -s GL_ENABLE_GET_PROC_ADDRESS=1 
+        --preload-file ../assets  
+        --preload-file ../data 
+        --preload-file ../shaders 
+        "
+    )
+
+    File(
+        COPY "server/localhost.py" 
+        DESTINATION ${CMAKE_CURRENT_BINARY_DIR}
+    )
+elseif(WIN32)
 
     # Thirdparty library for debugging
 
@@ -95,11 +121,6 @@ endif()
 
 
 message("Operation Complete! Configured Correctly!")
-
-if("${PLATFORM}" STREQUAL "Web")
-
-    message(SEND_ERROR "Do not build in this project in the Web as it doesn't work!")
-endif()
 
 if(APPLE)
 

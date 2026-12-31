@@ -211,6 +211,5 @@ namespace Mouse {
 #define LIGHT_POS_START_INDEX 12
 #define LIGHT_POS_STRIDE 2
 
-#ifdef DEBUG_ENABLED
-    #define FONT_SIZE_FOR_NUK 20
-#endif
+
+#define FONT_SIZE_FOR_NUK 20

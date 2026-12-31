@@ -2,7 +2,7 @@
 
 std::chrono::time_point<std::chrono::high_resolution_clock> Benchmark::startTime;
 
-void __stdcall Benchmark::start(std::string benchmarkName) {
+void  Benchmark::start(std::string benchmarkName) {
 
     
 #ifdef DEBUG_ENABLED
@@ -15,7 +15,7 @@ void __stdcall Benchmark::start(std::string benchmarkName) {
     startTime = std::chrono::high_resolution_clock::now();
 }
 
-void __stdcall Benchmark::stop() {
+void  Benchmark::stop() {
 
     const std::chrono::time_point<std::chrono::high_resolution_clock> 
         endTime = std::chrono::high_resolution_clock::now();

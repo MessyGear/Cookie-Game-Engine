@@ -2,6 +2,7 @@
 #include <raylib.h>
 #include <map>
 #include <math.h>
+#include <cmath>
 #include "utils.hpp"
 
 enum class ImageIndex {
@@ -124,7 +125,7 @@ inline namespace Assets {
 
         // Using fast calling reg
 
-        void __stdcall  compileShaders();
+        void   compileShaders();
 
         void _getUniforms();
         void _setUniformsStr();

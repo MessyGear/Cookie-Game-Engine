@@ -8,8 +8,8 @@ struct Benchmark {
 
     public:
 
-        static void __stdcall start(std::string benchmarkName);
-        static void __stdcall stop();
+        static void  start(std::string benchmarkName);
+        static void  stop();
 
     private:
 

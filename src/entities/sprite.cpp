@@ -1,4 +1,4 @@
-#include "Sprite.hpp"
+#include "sprite.hpp"
 
 Sprite::Sprite(Rectangle object, ImageIndex index) {
 

@@ -1,4 +1,4 @@
-#include "App.hpp"
+#include "app.hpp"
 
 #ifdef DEBUG_ENABLED
 
@@ -47,7 +47,7 @@ void App::_setup() {
     SetTraceLogLevel(LOG_NONE);
 #endif
 
-    static_assert(RAYLIB_VERSION_MAJOR > 3);
+    static_assert(RAYLIB_VERSION_MAJOR > 3, "Require Raylib version > 3");
 
     SetConfigFlags(FLAG_WINDOW_RESIZABLE);
     InitWindow(800, 800, "Unamed Game");

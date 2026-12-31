@@ -13,6 +13,10 @@
 #include "other/parellex_background.hpp"
 #include "ui/ui.hpp"
 #include "global/data_maps.hpp"
+#ifdef PLATFORM_WEB
+
+    #include <emscripten/emscripten.h>
+#endif
 
 class Game {
 
@@ -44,6 +48,14 @@ class Game {
             renderer.giveGraphicElements_r().shadowBoxes,
             renderer.giveGraphicElements_r().lightSources
         );
+
+#ifdef PLATFORM_WEB
+
+    static Game *webGame_p;
+
+    static void webLoop();
+
+#endif
 
         Texture2D classicImage = LoadTexture("../assets/example/circle.png");
 

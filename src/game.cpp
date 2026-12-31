@@ -1,19 +1,44 @@
 #include "game.hpp"
 
+#ifdef PLATFORM_WEB
+
+Game *Game::webGame_p = nullptr;
+
+#endif
+
 Game::Game() {
 
     SetExitKey(KEY_NULL);
     data.readData(DataMapIndex::DEV_MAP);
+
+#ifdef PLATFORM_WEB
+
+    webGame_p = this;
+#endif
 }
  
 // I should be revising than doing coding. LOL
 
 Game::~Game() {
 
-    
+#if PLATFORM_WEB
+
+    webGame_p = nullptr;
+#endif    
 }
 
+#ifdef PLATFORM_WEB
+
+void Game::webLoop() {
+
+    webGame_p->handleUpdating();    
+}
+
+#endif
+
 void Game::handleUpdating() {
+
+    nkHandler.update();
 
     BeginDrawing();
     {
@@ -36,11 +61,19 @@ void Game::handleUpdating() {
 
 void Game::gameLoop() {
 
+#ifdef PLATFORM_WEB
+
+    if(webGame_p)
+        emscripten_set_main_loop(webLoop, 0, 1);
+
+#else
+
     while(!WindowShouldClose()) {
 
-        nkHandler.update();
         handleUpdating();
     }
+
+#endif
 
     CloseWindow();
 }
@@ -70,8 +103,6 @@ void Game::drawGame() {
 
     world.draw();
     player.draw();
-
-
 }
 
 void Game::drawUI() {

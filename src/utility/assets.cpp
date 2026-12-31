@@ -67,7 +67,7 @@ std::map<UniformIndex, Uniform> Shaders::uniforms;
 
 // Shaders are complied at runtime, no cache / binary shaders used
 
-void __stdcall Shaders::compileShaders() {
+void  Shaders::compileShaders() {
 
     // There is no Vertex shader, we use default raylib vertex, please don't make your own
 

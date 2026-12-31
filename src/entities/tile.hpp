@@ -1,5 +1,7 @@
 #pragma once
 #include <raylib.h>
+#include <cmath>
+#include <math.h>
 #include "sprite.hpp"
 #include <unordered_map>
 #include "../utility/assets.hpp"

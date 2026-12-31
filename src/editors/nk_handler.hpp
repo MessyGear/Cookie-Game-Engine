@@ -4,6 +4,7 @@
 #include "../global/enums.hpp"
 #include "raylib-nuklear.h"
 #include "../utility/assets.hpp"
+#include "../utility/utils.hpp"
 
 // thirdparty lib
 

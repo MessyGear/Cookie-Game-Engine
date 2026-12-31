@@ -1,4 +1,4 @@
-#include "Utils.hpp"
+#include "utils.hpp"
 
 Input getInput() {
 
@@ -25,7 +25,7 @@ void Utils::exitApp(const std::string errorInfo) {
 
 #ifdef DEBUG_ENABLED
 
-    __debugbreak;
+    // __debugbreak;
 
     std::cout << "Press ENTER to exit the Application as a Error has occured [PLAYER]: ";
     std::cin.get();
