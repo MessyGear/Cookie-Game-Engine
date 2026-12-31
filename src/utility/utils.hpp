@@ -53,6 +53,7 @@ struct Input {
     bool goingLeft;
     bool goingRight;
     bool isJumping;
+    bool nextDialog;
 };
 
 Input getInput();

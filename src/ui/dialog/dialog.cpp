@@ -13,6 +13,9 @@ UI::Dialog::~Dialog() {
 
 void UI::Dialog::update() {
 
+    if(finishedDialog)
+        return;
+
     if(GetTime() - timeStamp > 0.2 && wordIt < words.size()) {
 
         currentSentence += (words[wordIt] + ' ');
@@ -21,13 +24,16 @@ void UI::Dialog::update() {
         timeStamp = GetTime();
     }
 
-    if(wordIt >= words.size()) {
+    if(wordIt >= words.size() && getInput().nextDialog) {
 
         moveToNextSpeech();
     }
 }
 
 void UI::Dialog::draw() {
+
+    if(finishedDialog)
+        return;
 
     UI::drawBases(
         Utils::uiCoordsStaticForXOnlyMid(DIALOG_UI_OFFSET_BASE),
@@ -53,6 +59,8 @@ void UI::Dialog::draw() {
         ),
         FONT_SIZE, FONT_SPACING, WHITE 
     );
+
+    // draw Press Space.
 }
 
 void UI::Dialog::setCurrentDialog(const DialogName newDialog) {
@@ -68,8 +76,8 @@ void UI::Dialog::setCurrentDialog(const DialogName newDialog) {
         ["main"][currentSpeechIndex]["eng"];
 
     currentCharName = 
-        dialogData["speeches"][dialogNameMap[currentDialog]]
-        ["main"][currentSpeechIndex]["charName"];
+        static_cast<std::string>(dialogData["speeches"][dialogNameMap[currentDialog]]
+        ["main"][currentSpeechIndex]["charName"]) + ':';
 
     words.clear();
     words = Utils::strSplit(currentWholeSpeech);
@@ -84,8 +92,11 @@ void UI::Dialog::initDialogNameMap() {
 
 void UI::Dialog::moveToNextSpeech() {
 
-    if(currentSpeechIndex >= static_cast<int>(dialogData["speeches"][dialogNameMap[currentDialog]]["numOfDailogs"]) - 1)
+    if(currentSpeechIndex >= static_cast<int>(dialogData["speeches"][dialogNameMap[currentDialog]]["numOfDailogs"]) - 1) {
+
         finishedDialog = true;
+        return;
+    }
 
     currentSpeechIndex++;
     wordIt = 0;
@@ -95,8 +106,8 @@ void UI::Dialog::moveToNextSpeech() {
         ["main"][currentSpeechIndex]["eng"];
 
     currentCharName = 
-        dialogData["speeches"][dialogNameMap[currentDialog]]
-        ["main"][currentSpeechIndex]["charName"];
+        static_cast<std::string>(dialogData["speeches"][dialogNameMap[currentDialog]]
+        ["main"][currentSpeechIndex]["charName"]) + ':';
 
     words.clear();
     words = Utils::strSplit(currentWholeSpeech);

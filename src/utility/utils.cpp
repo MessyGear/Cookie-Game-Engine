@@ -6,7 +6,8 @@ Input getInput() {
 
         (IsKeyDown(KEY_A) || IsKeyDown(KEY_LEFT)),
         (IsKeyDown(KEY_D) || IsKeyDown(KEY_RIGHT)),
-        (IsKeyPressed(KEY_W) || IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_SPACE))
+        (IsKeyPressed(KEY_W) || IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_SPACE)),
+        (IsKeyPressed(KEY_ENTER) || IsKeyDown(KEY_SPACE))
     };
 }
 
