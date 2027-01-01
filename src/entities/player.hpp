@@ -43,7 +43,7 @@ class Player : public Sprite {
         void moveCameraY();
         void updateCamera();
 
-        Dir direction = Dir::LEFT;
+        Dir direction = Dir::RIGHT;
         PlayerAnimState state = PlayerAnimState::IDLE;
 
         std::vector<Tile> &tiles;

@@ -27,8 +27,6 @@ void Player::draw() {
         {object.x, object.y},
         WHITE
     );
-
-    // Utils::debugRect(hitBox);
 }
 
 void Player::move() {
@@ -83,7 +81,7 @@ void Player::handleFrameing() {
 
     // The direction it is facing (YOUR LEFT, YOUR RIGHT) NOT SCREEN LEFT OR RIGHT.
 
-    if(direction == Dir::RIGHT)
+    if(direction == Dir::LEFT)
         srcRect.x = srcRect.width * (IMAGE_PLAYER_MAX_FRAMES.x - currentFrame);
     else
         srcRect.x = srcRect.width * currentFrame;
@@ -117,15 +115,17 @@ void Player::addressInput() {
 
 void Player::handleDirection() {
 
-    // It confuses me alot, just think LEFT.
+    // Think Your Left and Your Right
 
-    if(velocity.x < 0 && direction == Dir::RIGHT) {
-
-        direction = Dir::LEFT;
-        srcRect.width = abs(srcRect.width);
-    } else if(velocity.x > 0 && direction == Dir::LEFT) {
+    if(velocity.x < 0 && direction == Dir::LEFT) {
 
         direction = Dir::RIGHT;
+        srcRect.width = abs(srcRect.width);
+    } else if(velocity.x > 0 && direction == Dir::RIGHT) {
+
+        direction = Dir::LEFT;
+
+        // causing bug:
         srcRect.width = -srcRect.width;
     }
 }

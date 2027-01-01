@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.10...3.50)
 
-# You can run this project on any OS except web
+# You can run this project on any OS*
+
+# *not tested
 
 project(Game)
 
@@ -98,6 +100,7 @@ if(${PLATFORM} STREQUAL "Web")
         -s USE_GLFW=3 -s ASSERTIONS=1 -s WASM=1 
         -s ASYNCIFY 
         -s GL_ENABLE_GET_PROC_ADDRESS=1 
+        -s MAX_WEBGL_VERSION=2   
         --preload-file ../assets  
         --preload-file ../data 
         --preload-file ../shaders 
