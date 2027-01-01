@@ -11,18 +11,37 @@
             // Using eng-uk for speeches.
 
             // Setting the value above the main speeches crashes program.
-            "numOfDailogs" : 2, 
+            "numOfDailogs" : 5, 
+
+            // If the waitTime is 0 then key input is required
 
             "main" : [
 
                 {
                     "charName" : "Andy",
                     "eng" : "Hey There, It's great weather today!",
-                    "esp" : "Hola, Me gustaria voy Londres porque es muy buen tiempo"
+                    "esp" : "Hola, Me gustaria voy Londres porque es muy buen tiempo",
+                    "waitTime" : 5
                 },
                 {
                     "charName" : "Handy",
-                    "eng" : "I know... it's time for an adventure. Hello World"
+                    "eng" : "I know... it's time for an adventure.",
+                    "waitTime" : 5
+                },
+                {
+                    "charName" : "Handy",
+                    "eng" : "Maybe we should go to the city?",
+                    "waitTime" : 4                    
+                },
+                {
+                    "charName" : "Handy",
+                    "eng" : "... Or the garden over the west coast?",
+                    "waitTime" : 4                    
+                },
+                {
+                    "charName" : "Andy",
+                    "eng" : "Yeah, sounds like a good time, it would interesting to\ndiscover something new there.",
+                    "waitTime" : 0                    
                 }
             ]
         }

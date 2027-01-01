@@ -234,3 +234,4 @@ namespace Mouse {
 #define DIALOG_UI_OFFSET_BASE {400, 17}
 #define DIALOG_UI_OFFSET_NAME (Vector2) {389.0f, 55.0f}
 #define DIALOG_UI_OFFSET_MAIN_TEXT (Vector2) {17.0f, 55.0f}
+#define DIALOG_UI_OFFSET_PRESS_ENTER_TEXT (Vector2) {-328.0f, 170.0f}

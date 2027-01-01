@@ -27,6 +27,9 @@ namespace UI {
             void initDialogNameMap();
             void moveToNextSpeech();
 
+            void checkIfSpeechIsOver();
+            void doSpeechAnimation();
+
             bool finishedDialog;
 
             std::map<DialogName, std::string> dialogNameMap;

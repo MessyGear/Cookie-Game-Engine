@@ -16,18 +16,8 @@ void UI::Dialog::update() {
     if(finishedDialog)
         return;
 
-    if(GetTime() - timeStamp > 0.2 && wordIt < words.size()) {
-
-        currentSentence += (words[wordIt] + ' ');
-        wordIt++;
-
-        timeStamp = GetTime();
-    }
-
-    if(wordIt >= words.size() && getInput().nextDialog) {
-
-        moveToNextSpeech();
-    }
+    doSpeechAnimation();
+    checkIfSpeechIsOver();
 }
 
 void UI::Dialog::draw() {
@@ -60,7 +50,16 @@ void UI::Dialog::draw() {
         FONT_SIZE, FONT_SPACING, WHITE 
     );
 
-    // draw Press Space.
+    // draw Press Enter.
+
+    if(dialogData["speeches"][dialogNameMap[currentDialog]]["main"][currentSpeechIndex]["waitTime"] != 0)
+        return;
+
+    DrawTextEx(
+        Global::font, "Press Enter",
+        Utils::uiCoordsStaticForXOnlyMid(DIALOG_UI_OFFSET_PRESS_ENTER_TEXT),
+        FONT_SIZE, FONT_SPACING, WHITE
+    );
 }
 
 void UI::Dialog::setCurrentDialog(const DialogName newDialog) {
@@ -92,7 +91,10 @@ void UI::Dialog::initDialogNameMap() {
 
 void UI::Dialog::moveToNextSpeech() {
 
-    if(currentSpeechIndex >= static_cast<int>(dialogData["speeches"][dialogNameMap[currentDialog]]["numOfDailogs"]) - 1) {
+    if(
+        currentSpeechIndex 
+        >= static_cast<int>(dialogData["speeches"][dialogNameMap[currentDialog]]["numOfDailogs"]) - 1
+    ) {
 
         finishedDialog = true;
         return;
@@ -113,4 +115,39 @@ void UI::Dialog::moveToNextSpeech() {
     words = Utils::strSplit(currentWholeSpeech);
 
     currentSentence.clear();
+}
+
+void UI::Dialog::checkIfSpeechIsOver() {
+
+    if(wordIt >= words.size()) {
+
+        if(
+            dialogData["speeches"][dialogNameMap[currentDialog]]["main"][currentSpeechIndex]["waitTime"] == 0
+        ) {
+
+            if(getInput().nextDialog)
+                moveToNextSpeech();
+        } else {
+
+            if(
+                GetTime() - timeStamp 
+                > dialogData["speeches"][dialogNameMap[currentDialog]]["main"][currentSpeechIndex]["waitTime"]
+            ) {
+
+                moveToNextSpeech();
+                timeStamp = GetTime();
+            }
+        }
+    }
+}
+
+void UI::Dialog::doSpeechAnimation() {
+
+    if(GetTime() - timeStamp > 0.2 && wordIt < words.size()) {
+
+        currentSentence += (words[wordIt] + ' ');
+        wordIt++;
+
+        timeStamp = GetTime();
+    }
 }

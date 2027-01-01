@@ -108,16 +108,31 @@ Vector2 Utils::uiCoordsStaticForXOnlyMid(const Vector2 offset) {
 
 std::vector<std::string> Utils::strSplit(std::string string) {
 
-    std::stringstream stream(string);
-
+    std::vector<std::string> words;
     std::string word;
 
-    std::vector<std::string> words;
+    for(const char letter : string) {
 
-    while(stream >> word) {
+        if(letter == '\n') {
 
-        words.push_back(word);
+            word.push_back(letter);
+            words.push_back(word);
+            word.clear();
+        } else if(letter == ' ') {
+
+            if(!word.empty()) {
+
+                words.push_back(word);
+                word.clear();
+            }
+        } else {
+
+            word.push_back(letter);
+        }
     }
+
+    if(!word.empty())
+        words.push_back(word);
 
     return words;
 }
