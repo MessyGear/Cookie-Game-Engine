@@ -145,7 +145,12 @@ void UI::Dialog::doSpeechAnimation() {
 
     if(GetTime() - timeStamp > 0.2 && wordIt < words.size()) {
 
-        currentSentence += (words[wordIt] + ' ');
+        // skip space, so no indent
+
+        if(words[wordIt].find('\n') != std::string::npos)
+            currentSentence += words[wordIt];
+        else
+            currentSentence += (words[wordIt] + ' ');
         wordIt++;
 
         timeStamp = GetTime();

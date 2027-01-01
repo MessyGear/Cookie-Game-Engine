@@ -18,29 +18,29 @@
             "main" : [
 
                 {
-                    "charName" : "Andy",
+                    "charName" : "Mark",
                     "eng" : "Hey There, It's great weather today!",
                     "esp" : "Hola, Me gustaria voy Londres porque es muy buen tiempo",
                     "waitTime" : 5
                 },
                 {
-                    "charName" : "Handy",
+                    "charName" : "Jake",
                     "eng" : "I know... it's time for an adventure.",
                     "waitTime" : 5
                 },
                 {
-                    "charName" : "Handy",
+                    "charName" : "Jake",
                     "eng" : "Maybe we should go to the city?",
                     "waitTime" : 4                    
                 },
                 {
-                    "charName" : "Handy",
+                    "charName" : "Jake",
                     "eng" : "... Or the garden over the west coast?",
                     "waitTime" : 4                    
                 },
                 {
-                    "charName" : "Andy",
-                    "eng" : "Yeah, sounds like a good time, it would interesting to\ndiscover something new there.",
+                    "charName" : "Mark",
+                    "eng" : "Yeah, sounds like a good time, it would interesting to\n discover something new there.",
                     "waitTime" : 0                    
                 }
             ]

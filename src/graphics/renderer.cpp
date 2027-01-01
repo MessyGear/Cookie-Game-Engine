@@ -577,7 +577,7 @@ void Renderer::downSampleBuffer(int inputBuffer, int outputBuffer) {
 
     BeginTextureMode(renderBuffers[outputBuffer]);
     {
-        ClearBackground(BLACK);
+        ClearBackground(BLACK);  
         BeginShaderMode(Shaders::shader[ShaderIndex::DOWN_SAMPLING]);
         {
             drawBufferWithDifferentSizes(inputBuffer, outputBuffer);
